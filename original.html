@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Catálogo Pro — Mercado Inteligente</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* =========================
+     RESET & BASE
+     ========================= */
+  :root{
+    --bg:#f4f7fb;
+    --card:#ffffff;
+    --accent: #0b6fbe;
+    --accent-2:#084f80;
+    --muted:#6b7280;
+    --success:#22c55e;
+    --danger:#ef4444;
+    --glass: rgba(255,255,255,0.6);
+    --max-width:1200px;
+    --radius:12px;
+    --shadow-sm: 0 4px 18px rgba(8,36,63,0.08);
+    --shadow-lg: 0 12px 40px rgba(8,36,63,0.12);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: linear-gradient(180deg, #eef6ff 0%, var(--bg) 60%);
+    color:#0f172a; -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+
+  /* =========================
+     LAYOUT - HEADER
+     ========================= */
+  header.appbar{
+    position:sticky;top:0;z-index:60;
+    backdrop-filter: blur(6px);
+    background: linear-gradient(90deg, rgba(11,111,190,0.95), rgba(8,79,128,0.95));
+    color:white;padding:12px 20px;box-shadow: var(--shadow-sm);
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+  }
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand .logo{
+    width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,#fff 0%, rgba(255,255,255,0.1) 100%);
+    display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--accent);font-size:20px;
+    box-shadow: inset 0 -6px 20px rgba(0,0,0,0.04);
+  }
+  .brand .title{font-weight:700;font-size:18px;letter-spacing:0.2px}
+  nav.topnav{display:flex;gap:8px;align-items:center}
+  nav.topnav button{
+    background:transparent;border:none;color:white;padding:8px 12px;border-radius:10px;font-weight:600;cursor:pointer;
+  }
+  nav.topnav button:hover{background:rgba(255,255,255,0.06)}
+  .searchbar{
+    flex:1;max-width:520px;margin:0 18px;position:relative;
+  }
+  .searchbar input{
+    width:100%;padding:10px 14px;border-radius:12px;border:none;font-size:14px;
+    box-shadow: 0 8px 24px rgba(15,23,42,0.06);
+  }
+  .icon-btn{background:rgba(255,255,255,0.08);border-radius:10px;padding:8px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+
+  /* =========================
+     MAIN GRID
+     ========================= */
+  main.container{max-width:var(--max-width);margin:28px auto;padding:0 20px;display:grid;grid-template-columns: 1fr 340px;gap:24px;align-items:start;}
+  @media(max-width:980px){ main.container{grid-template-columns: 1fr; } .right-col{order:2} }
+
+  /* =========================
+     HERO
+     ========================= */
+  .hero{
+    background:linear-gradient(135deg, rgba(11,111,190,0.05), rgba(8,79,128,0.03));
+    border-radius:14px;padding:22px;display:flex;gap:18px;align-items:center;
+    box-shadow: var(--shadow-sm);
+  }
+  .hero .left{flex:1}
+  .hero h1{font-size:26px;margin:0 0 8px;color:var(--accent-2)}
+  .hero p{margin:0;color:var(--muted)}
+  .hero .cta{margin-top:12px;display:flex;gap:10px}
+  .btn{background:var(--accent);border:none;color:white;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer;box-shadow:0 8px 22px rgba(11,111,190,0.12)}
+  .btn.secondary{background:white;color:var(--accent);border:1px solid rgba(11,111,190,0.08)}
+  .hero .visual{width:240px;border-radius:12px;overflow:hidden;box-shadow:var(--shadow-lg)}
+
+  /* =========================
+     CARDS: lojas & filtros
+     ========================= */
+  .card{background:var(--card);border-radius:12px;padding:14px;box-shadow:var(--shadow-sm)}
+  .stores-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:12px}
+  .store-card{padding:14px;border-radius:10px;background:linear-gradient(180deg,#fff,#fbfdff);cursor:pointer;transition:transform .18s ease, box-shadow .18s ease;display:flex;gap:12px;align-items:center}
+  .store-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+  .store-thumb{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:18px}
+  .store-name{font-weight:700;color:var(--accent-2)}
+  .store-sub{font-size:13px;color:var(--muted)}
+
+  /* =========================
+     PRODUCTS GRID
+     ========================= */
+  .controls{display:flex;gap:10px;align-items:center;margin:12px 0}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{background:#ffffff;padding:8px 10px;border-radius:999px;border:1px solid #eef3ff;font-weight:600;color:var(--accent-2);font-size:13px;cursor:pointer}
+  .products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:10px}
+  .product{background:linear-gradient(180deg,#fff,#fcfdff);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 8px 30px rgba(15,23,42,0.04);transition:transform .16s ease}
+  .product:hover{transform:translateY(-6px)}
+  .product .thumb{height:150px;border-radius:10px;overflow:hidden;background:#eee;display:flex;align-items:center;justify-content:center}
+  .product h3{margin:0;font-size:16px}
+  .meta{font-size:13px;color:var(--muted)}
+  .price{font-weight:800;color:var(--accent-2);font-size:18px}
+  .product .actions{display:flex;gap:8px;margin-top:auto}
+  .small{padding:8px 10px;border-radius:8px;border:none;cursor:pointer}
+
+  /* =========================
+     RIGHT COLUMN - DASHBOARD / FILTERS
+     ========================= */
+  .right-col{position:sticky;top:24px}
+  .panel h4{margin:0 0 6px}
+  .stat{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:10px;background:linear-gradient(180deg,#fff,#fbfdff)}
+  .stat strong{font-size:18px;color:var(--accent-2)}
+  .muted{color:var(--muted);font-size:13px}
+
+  /* =========================
+     MODAL
+     ========================= */
+  .overlay{position:fixed;inset:0;background:rgba(6,9,15,0.45);display:none;align-items:center;justify-content:center;padding:20px;z-index:200}
+  .modal{width:100%;max-width:880px;background:white;border-radius:14px;padding:18px;box-shadow:var(--shadow-lg);max-height:92vh;overflow:auto}
+  .modal .grid2{display:grid;grid-template-columns:1fr 360px;gap:14px}
+  @media(max-width:880px){ .modal .grid2{grid-template-columns:1fr} }
+
+  /* =========================
+     TOAST
+     ========================= */
+  .toast{position:fixed;right:20px;bottom:20px;background:linear-gradient(180deg,#0b6fbe,#084f80);color:white;padding:10px 14px;border-radius:10px;box-shadow:var(--shadow-lg);display:none;z-index:400}
+
+  /* =========================
+     RESPONSIVE
+     ========================= */
+  @media(max-width:680px){
+    .searchbar{max-width:unset;margin:0 8px}
+    .hero{flex-direction:column;align-items:flex-start}
+    header.appbar{flex-wrap:wrap;gap:12px;padding:10px}
+  }
+</style>
+</head>
+<body>
+
+<header class="appbar">
+  <div class="brand">
+    <div class="logo">CM</div>
+    <div>
+      <div class="title">Catálogo Pro</div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.9);margin-top:2px">Compare preços. Encontre ofertas. Economize.</div>
+    </div>
+  </div>
+
+  <div class="searchbar" aria-hidden>
+    <input id="globalSearch" type="search" placeholder="Pesquisar produtos, marcas ou lojas...">
+  </div>
+
+  <nav class="topnav" aria-label="Navegação principal">
+    <button id="navProducts">Produtos</button>
+    <button id="navStores">Lojas</button>
+    <div id="userBtn" class="icon-btn" title="Login vendedor" aria-label="Login vendedor">👤</div>
+  </nav>
+</header>
+
+<main class="container" id="app">
+  <section>
+    <div class="hero card">
+      <div class="left">
+        <h1>Compare preços dos mercados da sua cidade — rápido e confiável</h1>
+        <p>Veja fotos, validade, descrição e compare ofertas entre lojas. Vendedores cadastram produtos facilmente.</p>
+        <div class="cta">
+          <button class="btn" id="ctaProducts">Ver produtos</button>
+          <button class="btn secondary" id="ctaRegister">Sou vendedor</button>
+        </div>
+      </div>
+      <div class="visual">
+        <img src="https://i.imgur.com/B7hF8gY.jpeg" alt="Produtos frescos" style="width:100%;height:100%;object-fit:cover">
+      </div>
+    </div>
+
+    <div style="margin-top:18px" class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <h3 style="margin:0">Lojas em destaque</h3>
+          <div class="muted" style="margin-top:6px">Mercados com ofertas recentes e produtos próximos da validade</div>
+        </div>
+        <div class="chips" id="categoryChips"></div>
+      </div>
+
+      <div class="stores-grid" id="storesGrid"></div>
+    </div>
+
+    <div style="margin-top:18px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 style="margin:0">Produtos</h3>
+        <div>
+          <select id="sortSelect" aria-label="Ordenar produtos">
+            <option value="">Ordenar</option>
+            <option value="price_asc">Preço: menor → maior</option>
+            <option value="price_desc">Preço: maior → menor</option>
+            <option value="validity_asc">Validade: mais próximo</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="products-grid" id="productsGrid"></div>
+
+      <div style="margin-top:12px;display:flex;justify-content:center">
+        <button class="btn" id="loadMore">Carregar mais</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="right-col">
+    <div class="card panel" style="margin-bottom:12px">
+      <h4>Seu painel</h4>
+      <div style="margin-top:8px">
+        <div class="stat"><div><div class="muted">Vendedores:</div><div id="statMerchants"><strong>0</strong></div></div><div><small class="muted">ativos</small></div></div>
+        <div style="height:8px"></div>
+        <div class="stat"><div><div class="muted">Produtos:</div><div id="statProducts"><strong>0</strong></div></div><div><small class="muted">no catálogo</small></div></div>
+      </div>
+      <div style="margin-top:14px;display:flex;gap:8px">
+        <button class="btn" id="openDashboard">Abrir painel</button>
+        <button class="btn secondary" id="quickRegister">Quero vender</button>
+      </div>
+    </div>
+
+    <div class="card panel">
+      <h4>Filtros rápidos</h4>
+      <div style="margin-top:10px">
+        <label class="muted">Categoria</label>
+        <select id="filterCategory"><option value="">Todas</option></select>
+
+        <label class="muted" style="margin-top:8px">Preço mínimo</label>
+        <input id="filterMin" type="number" placeholder="R$ 0.00" />
+
+        <label class="muted" style="margin-top:8px">Preço máximo</label>
+        <input id="filterMax" type="number" placeholder="R$ 0.00" />
+
+        <div style="margin-top:10px;display:flex;gap:8px">
+          <button class="btn" id="applyFilters">Aplicar</button>
+          <button class="btn secondary" id="clearFilters">Limpar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card panel" style="margin-top:12px">
+      <h4>Dicas rápidas</h4>
+      <ul style="margin-top:8px;color:var(--muted)">
+        <li>Use a busca para encontrar um produto específico.</li>
+        <li>Vendedores: registre sua loja e adicione fotos reais.</li>
+        <li>Produtos próximos da validade aparecem com badge.</li>
+      </ul>
+    </div>
+  </aside>
+</main>
+
+<!-- OVERLAY / MODAL -->
+<div class="overlay" id="overlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div id="modalBody"></div>
+    <div style="text-align:right;margin-top:12px">
+      <button class="btn secondary" id="modalClose">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   Catálogo Pro - SPA (No backend, localStorage prototype)
+   - features: login (email/phone), register, store creation,
+     product CRUD with images (base64), search with debounce,
+     filters, sorting, pagination, compare offers.
+   ============================================================ */
+
+/* --------------------------
+   Storage helpers & defaults
+   -------------------------- */
+const LS = {
+  merchants: 'cp_merchants',
+  stores: 'cp_stores',
+  products: 'cp_products',
+  session: 'cp_session'
+};
+function read(key){ try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch(e){ return []; } }
+function write(key, val){ localStorage.setItem(key, JSON.stringify(val)); }
+function setSession(obj){ localStorage.setItem(LS.session, JSON.stringify(obj)); }
+function getSession(){ try{ return JSON.parse(localStorage.getItem(LS.session)); }catch(e){return null} }
+function clearSession(){ localStorage.removeItem(LS.session); }
+
+/* init sample data if empty */
+(function seed(){
+  if(read(LS.merchants).length === 0){
+    const mId = uid('m'); const sId = uid('s');
+    write(LS.merchants, [{id:mId,name:'Mercado Demo',contact:'demo@mercado.com',password:'demo123'}]);
+    write(LS.stores, [
+      {id:sId,merchantId:mId,name:'Mercado do Povo',address:'Rua A, 123',city:'Cidade'},
+      {id:uid('s'),merchantId:mId,name:'Super Lima',address:'Av. B, 10',city:'Cidade'},
+      {id:uid('s'),merchantId:mId,name:'Armazém Central',address:'Pr. C, 9',city:'Cidade'},
+      {id:uid('s'),merchantId:mId,name:'Mais Econômico',address:'R. D, 77',city:'Cidade'},
+      {id:uid('s'),merchantId:mId,name:'Bom Preço',address:'Av. E, 2',city:'Cidade'},
+    ]);
+    write(LS.products, [
+      {id:uid('p'),storeId:sId,name:'Arroz 5kg',description:'Arroz polido tipo 1',price:18.90,validity:'2025-12-31',category:'Grãos',image:null,created:Date.now()},
+      {id:uid('p'),storeId:sId,name:'Feijão Carioca 1kg',description:'Feijão selecionado',price:7.49,validity:'2025-03-10',category:'Grãos',image:null,created:Date.now()},
+      {id:uid('p'),storeId:sId,name:'Leite 1L',description:'Integral longa vida',price:4.75,validity:'2024-12-05',category:'Laticínios',image:null,created:Date.now()},
+      {id:uid('p'),storeId:sId,name:'Óleo de Soja 900ml',description:'Alto rendimento',price:6.69,validity:'2026-06-01',category:'Óleos',image:null,created:Date.now()},
+      {id:uid('p'),storeId:sId,name:'Café Torrado 500g',description:'Sabor tradicional',price:14.90,validity:'2025-11-12',category:'Bebidas',image:null,created:Date.now()},
+    ]);
+  }
+})();
+
+/* --------------------------
+   Utils
+   -------------------------- */
+function uid(pref='id'){ return `${pref}_${Math.random().toString(36).slice(2,10)}`; }
+function byId(id){ return document.getElementById(id); }
+function toast(msg, time=2200){ const t=byId('toast'); t.textContent=msg; t.style.display='block'; setTimeout(()=>t.style.display='none', time); }
+function formatPrice(v){ return Number(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function daysUntil(dateStr){
+  if(!dateStr) return Infinity;
+  const d = new Date(dateStr); const now = new Date();
+  const diff = Math.ceil((d - now)/(1000*60*60*24));
+  return diff;
+}
+
+/* --------------------------
+   State & pagination
+   -------------------------- */
+let state = {
+  page: 1,
+  perPage: 12,
+  filters: {category:'',min:0,max:Infinity,store:''},
+  sort: '',
+  query: ''
+};
+
+/* --------------------------
+   DOM refs
+   -------------------------- */
+const refs = {
+  storesGrid: byId('storesGrid'), productsGrid: byId('productsGrid'),
+  categoryChips: byId('categoryChips'), globalSearch: byId('globalSearch'),
+  filterCategory: byId('filterCategory'), filterMin: byId('filterMin'),
+  filterMax: byId('filterMax'), applyFilters: byId('applyFilters'), clearFilters: byId('clearFilters'),
+  sortSelect: byId('sortSelect'), loadMore: byId('loadMore'),
+  navProducts: byId('navProducts'), navStores: byId('navStores'),
+  openDashboard: byId('openDashboard'), userBtn: byId('userBtn'),
+  overlay: byId('overlay'), modalBody: byId('modalBody'), modalClose: byId('modalClose'),
+  statMerchants: byId('statMerchants'), statProducts: byId('statProducts'),
+  ctaProducts: byId('ctaProducts'), ctaRegister: byId('ctaRegister'), quickRegister: byId('quickRegister')
+};
+
+/* --------------------------
+   App logic: Renderers
+   -------------------------- */
+function refreshStats(){
+  const merchants = read(LS.merchants);
+  const products = read(LS.products);
+  refs.statMerchants.innerHTML = `<strong>${merchants.length}</strong>`;
+  refs.statProducts.innerHTML = `<strong>${products.length}</strong>`;
+}
+
+function renderStores(){
+  const stores = read(LS.stores);
+  refs.storesGrid.innerHTML = '';
+  stores.forEach(s=>{
+    const el = document.createElement('div'); el.className = 'store-card';
+    el.innerHTML = `<div class="store-thumb">${(s.name||'').slice(0,2).toUpperCase()}</div>
+      <div style="flex:1">
+        <div class="store-name">${escape(s.name)}</div>
+        <div class="store-sub">${escape(s.address||'')}</div>
+      </div>
+      <div style="align-self:flex-start"><button class="chip" onclick="viewStore('${s.id}')">Ver</button></div>`;
+    refs.storesGrid.appendChild(el);
+  });
+}
+
+/* collect categories for filters/chips */
+function populateCategories(){
+  const products = read(LS.products);
+  const cats = [...new Set(products.map(p=>p.category).filter(Boolean))];
+  refs.categoryChips.innerHTML = cats.map(c=>`<div class="chip" onclick="quickFilter('${escapeAttr(c)}')">${escape(c)}</div>`).join('');
+  // filter select
+  const sel = refs.filterCategory; sel.innerHTML = `<option value="">Todas</option>` + cats.map(c=>`<option value="${escapeAttr(c)}">${escape(c)}</option>`).join('');
+}
+
+/* products renderer with pagination */
+function renderProducts(reset=false){
+  if(reset) state.page = 1;
+  const products = read(LS.products);
+  const stores = read(LS.stores);
+  // apply query filter
+  let list = products.filter(p=>{
+    const q = state.query.trim().toLowerCase();
+    if(q){
+      const store = stores.find(s=>s.id===p.storeId);
+      return (p.name||'').toLowerCase().includes(q) || (p.description||'').toLowerCase().includes(q) || (store && store.name.toLowerCase().includes(q));
+    }
+    return true;
+  });
+  // category
+  if(state.filters.category) list = list.filter(p=>p.category === state.filters.category);
+  // store filter
+  if(state.filters.store) list = list.filter(p=>p.storeId === state.filters.store);
+  // price
+  list = list.filter(p=> Number(p.price) >= Number(state.filters.min || 0) && Number(p.price) <= (isFinite(Number(state.filters.max))?Number(state.filters.max):Infinity) );
+  // sort
+  if(state.sort === 'price_asc') list.sort((a,b)=>a.price - b.price);
+  if(state.sort === 'price_desc') list.sort((a,b)=>b.price - a.price);
+  if(state.sort === 'validity_asc') list.sort((a,b)=> daysUntil(a.validity) - daysUntil(b.validity));
+  // pagination
+  const start = (state.page-1) * state.perPage;
+  const end = start + state.perPage;
+  const pageItems = list.slice(start,end);
+  refs.productsGrid.innerHTML = pageItems.map(p=>{
+    const s = read(LS.stores).find(x=>x.id === p.storeId) || {};
+    const badge = daysUntil(p.validity) <= 7 ? `<div style="color:var(--danger);font-weight:700">! Vence em ${daysUntil(p.validity)}d</div>` : '';
+    return `<div class="product">
+      <div class="thumb">${p.image? `<img src="${p.image}" alt="${escape(p.name)}">` : `<div style="width:100%;height:100%;display:grid;place-items:center;color:var(--muted)">Sem imagem</div>`}</div>
+      <h3>${escape(p.name)}</h3>
+      <div class="meta">${escape(p.description||'')}</div>
+      <div class="meta">Loja: <strong>${escape(s.name||'—')}</strong></div>
+      <div class="price">R$ ${formatPrice(p.price)}</div>
+      ${badge}
+      <div class="actions">
+        <button class="small" onclick="openProductModal('${p.id}')">Detalhes</button>
+        <button class="small" onclick="compareOffers('${p.name}')">Comparar</button>
+      </div>
+    </div>`;
+  }).join('');
+  // load more visibility
+  refs.loadMore.style.display = end < list.length ? 'inline-block' : 'none';
+}
+
+/* --------------------------
+   Navigation & Actions
+   -------------------------- */
+function initUI(){
+  // initial renders
+  refreshStats(); renderStores(); populateCategories(); renderProducts();
+
+  // events
+  refs.globalSearch.addEventListener('input', debounce((e)=>{
+    state.query = e.target.value;
+    renderProducts(true);
+    showSearchPanel(e.target.value);
+  }, 280));
+
+  refs.applyFilters.addEventListener('click', ()=> {
+    state.filters.category = refs.filterCategory.value;
+    state.filters.min = refs.filterMin.value ? Number(refs.filterMin.value) : 0;
+    state.filters.max = refs.filterMax.value ? Number(refs.filterMax.value) : Infinity;
+    renderProducts(true);
+  });
+  refs.clearFilters.addEventListener('click', ()=> {
+    refs.filterCategory.value = ''; refs.filterMin.value=''; refs.filterMax.value='';
+    state.filters = {category:'',min:0,max:Infinity,store:''}; renderProducts(true);
+  });
+  refs.sortSelect.addEventListener('change', (e)=> { state.sort = e.target.value; renderProducts(true); });
+  refs.loadMore.addEventListener('click', ()=> { state.page++; renderProducts(); });
+
+  refs.navProducts.addEventListener('click', ()=> { window.scrollTo({top: document.querySelector('section').offsetTop-60, behavior:'smooth'}); });
+  refs.navStores.addEventListener('click', ()=> { window.scrollTo({top: refs.storesGrid.offsetTop-60, behavior:'smooth'}); });
+
+  refs.userBtn.addEventListener('click', openAuthModal);
+  refs.ctaProducts.addEventListener('click', ()=>{ window.scrollTo({top: document.querySelector('section').offsetTop-60, behavior:'smooth'});});
+  refs.ctaRegister.addEventListener('click', openAuthModal);
+  refs.quickRegister.addEventListener('click', openAuthModal);
+  refs.openDashboard.addEventListener('click', openDashboardModal);
+
+  byId('modalClose').addEventListener('click', ()=>{ hideOverlay(); });
+  byId('overlay').addEventListener('click', (e)=>{ if(e.target.id==='overlay') hideOverlay(); });
+
+  // session adapt
+  adaptHeaderForSession();
+}
+
+/* --------------------------
+   SEARCH PANEL suggestions
+   -------------------------- */
+function showSearchPanel(q){
+  const overlayEl = document.querySelector('.overlay');
+  const modal = byId('overlay');
+  // keep simple: open small modal with results
+  if(!q) { hideOverlay(); return; }
+  const stores = read(LS.stores);
+  const products = read(LS.products);
+  const matches = [];
+  stores.forEach(s=>{ if(s.name.toLowerCase().includes(q.toLowerCase())) matches.push({type:'store',title:s.name,desc:s.address||'',id:s.id}) });
+  products.forEach(p=>{ if(p.name.toLowerCase().includes(q.toLowerCase()) || (p.description||'').toLowerCase().includes(q.toLowerCase())) matches.push({type:'product',title:p.name,desc:p.description||'',id:p.id}) });
+  if(matches.length===0) { hideOverlay(); return; }
+  // show in overlay modal
+  const html = `<h3>Resultados</h3><div style="margin-top:8px">${matches.slice(0,12).map(m=>`<div style="padding:8px;border-radius:8px;margin-bottom:6px;background:#fff;display:flex;justify-content:space-between;align-items:center">
+    <div><strong>${escape(m.title)}</strong><div style="font-size:13px;color:var(--muted)">${escape(m.desc)}</div></div>
+    <div><button class="btn small" onclick="onSearchPick('${m.type}','${m.id}')">Abrir</button></div>
+  </div>`).join('')}</div>`;
+  showOverlay(html);
+}
+function onSearchPick(type,id){ hideOverlay(); if(type==='store') viewStore(id); else openProductModal(id); }
+
+/* --------------------------
+   MODAL helpers
+   -------------------------- */
+function showOverlay(html){
+  byId('modalBody').innerHTML = html;
+  byId('overlay').style.display = 'flex';
+}
+function hideOverlay(){ byId('overlay').style.display = 'none'; byId('modalBody').innerHTML = ''; }
+
+/* --------------------------
+   Auth Modal (login/register)
+   -------------------------- */
+function openAuthModal(){
+  // form with login and register tabs
+  const html = `
+    <h2 id="modalTitle">Entrar ou criar conta</h2>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn" id="tabLogin">Entrar</button>
+      <button class="btn secondary" id="tabRegister">Registrar</button>
+    </div>
+    <div id="authArea" style="margin-top:12px"></div>
+  `;
+  showOverlay(html);
+  document.getElementById('tabLogin').addEventListener('click', renderLoginForm);
+  document.getElementById('tabRegister').addEventListener('click', renderRegisterForm);
+  renderLoginForm();
+}
+function renderLoginForm(){
+  const form = `
+    <div style="margin-top:12px">
+      <label class="muted">E-mail ou telefone</label>
+      <input id="loginIdent" placeholder="email@exemplo.com ou (xx) xxxxx-xxxx" />
+      <label class="muted">Senha</label>
+      <input id="loginPass" type="password" placeholder="sua senha" />
+      <div style="display:flex;gap:8px;margin-top:12px"><button class="btn" id="doLogin">Entrar</button><button class="btn secondary" id="forgot">Esqueci</button></div>
+    </div>
+  `;
+  byId('authArea').innerHTML = form;
+  byId('doLogin').addEventListener('click', ()=> {
+    const id = byId('loginIdent').value.trim(); const pw = byId('loginPass').value;
+    const merchants = read(LS.merchants);
+    const found = merchants.find(m => (m.contact===id || m.contactEmail===id || m.email===id || m.contactPhone===id || m.contact===id) && m.password === pw);
+    if(!found){ toast('Credenciais inválidas'); return; }
+    setSession({merchantId:found.id}); adaptHeaderForSession(); hideOverlay(); toast('Bem-vindo, ' + (found.name||'vendedor')); }
+  );
+}
+function renderRegisterForm(){
+  const form = `
+    <div style="margin-top:12px">
+      <label class="muted">Nome completo</label><input id="regName" placeholder="Seu nome" />
+      <label class="muted">E-mail ou telefone</label><input id="regContact" placeholder="email@exemplo.com ou (xx) xxxxx-xxxx" />
+      <label class="muted">Senha</label><input id="regPass" type="password" placeholder="mínimo 4 caracteres" />
+      <div style="display:flex;gap:8px;margin-top:12px"><button class="btn" id="doRegister">Criar conta</button></div>
+    </div>
+  `;
+  byId('authArea').innerHTML = form;
+  byId('doRegister').addEventListener('click', ()=>{
+    const name = byId('regName').value.trim();
+    const contact = byId('regContact').value.trim();
+    const pass = byId('regPass').value;
+    if(!name || !contact || pass.length < 4){ toast('Preencha corretamente'); return; }
+    const merchants = read(LS.merchants);
+    const id = uid('m');
+    merchants.push({id,name,contact,password:pass});
+    write(LS.merchants, merchants);
+    // create default store
+    const stores = read(LS.stores);
+    const sid = uid('s');
+    stores.push({id:sid, merchantId:id, name: name + " Store", address:''});
+    write(LS.stores, stores);
+    setSession({merchantId:id});
+    hideOverlay(); adaptHeaderForSession(); refreshStats(); renderStores(); populateCategories(); renderProducts(true);
+    toast('Conta criada! Loja registrada automaticamente.');
+  });
+}
+
+/* --------------------------
+   Dashboard modal (merchant)
+   -------------------------- */
+function openDashboardModal(){
+  const session = getSession();
+  if(!session){ openAuthModal(); return; }
+  const merchant = read(LS.merchants).find(m=>m.id === session.merchantId);
+  const stores = read(LS.stores).filter(s=>s.merchantId === merchant.id);
+  const products = read(LS.products).filter(p=> stores.some(s=>s.id === p.storeId));
+  let html = `<h2>Painel de ${escape(merchant.name||'Vendedor')}</h2>`;
+  html += `<div style="display:flex;gap:12px;margin-top:8px"><button class="btn" id="btnAddProduct">Adicionar produto</button><button class="btn secondary" id="btnLogout">Sair</button></div>`;
+  html += `<div style="margin-top:12px"><h4>Produtos (${products.length})</h4><table style="width:100%;border-collapse:collapse"><thead><tr style="text-align:left"><th>Nome</th><th>Preço</th><th>Validade</th><th>Ações</th></tr></thead><tbody>`;
+  html += products.map(p=>`<tr><td>${escape(p.name)}</td><td>R$ ${formatPrice(p.price)}</td><td>${p.validity||'—'}</td><td><button class="small" onclick="editProduct('${p.id}')">Editar</button> <button class="small" onclick="deleteProduct('${p.id}')">Excluir</button></td></tr>`).join('');
+  html += `</tbody></table></div>`;
+  showOverlay(html);
+  byId('btnAddProduct').addEventListener('click', renderAddProductForm);
+  byId('btnLogout').addEventListener('click', ()=>{ clearSession(); adaptHeaderForSession(); hideOverlay(); toast('Desconectado'); });
+}
+
+/* ADD product form for merchant */
+function renderAddProductForm(){
+  const session = getSession(); if(!session) return openAuthModal();
+  const myStores = read(LS.stores).filter(s=>s.merchantId === session.merchantId);
+  const html = `<h3>Adicionar produto</h3>
+  <div class="grid2">
+    <div>
+      <label class="muted">Nome</label><input id="prodName" />
+      <label class="muted">Descrição</label><input id="prodDesc" />
+      <label class="muted">Preço (use ponto)</label><input id="prodPrice" type="number" step="0.01" />
+      <label class="muted">Validade</label><input id="prodValidity" type="date" />
+      <label class="muted">Categoria</label><input id="prodCategory" />
+      <label class="muted">Loja</label>
+      <select id="prodStore">${myStores.map(s=>`<option value="${s.id}">${escape(s.name)}</option>`).join('')}</select>
+      <div style="margin-top:10px;"><button class="btn" id="saveProd">Salvar</button></div>
+    </div>
+    <div>
+      <label class="muted">Imagem (opcional)</label>
+      <input id="prodImage" type="file" accept="image/*" />
+      <div id="imgPreview" style="margin-top:8px"></div>
+    </div>
+  </div>`;
+  showOverlay(html);
+  byId('prodImage').addEventListener('change', async (e)=> {
+    const file = e.target.files[0]; if(!file) return;
+    const b = await fileToBase64(file);
+    byId('imgPreview').innerHTML = `<img src="${b}" style="width:100%;border-radius:8px">`;
+  });
+  byId('saveProd').addEventListener('click', async ()=>{
+    const name = byId('prodName').value.trim(); if(!name){ toast('Nome é obrigatório'); return; }
+    const price = Number(byId('prodPrice').value) || 0;
+    const storeId = byId('prodStore').value;
+    const image = byId('imgPreview').querySelector('img') ? byId('imgPreview').querySelector('img').src : null;
+    const products = read(LS.products);
+    products.unshift({
+      id: uid('p'),
+      storeId,
+      name,
+      description: byId('prodDesc').value.trim(),
+      price,
+      validity: byId('prodValidity').value || null,
+      category: byId('prodCategory').value.trim(),
+      image,
+      created: Date.now()
+    });
+    write(LS.products, products);
+    hideOverlay(); refreshStats(); populateCategories(); renderProducts(true); toast('Produto salvo');
+  });
+}
+
+/* --------------------------
+   Product actions: open details, compare, edit, delete
+   -------------------------- */
+function openProductModal(id){
+  const p = read(LS.products).find(x=>x.id===id); if(!p) return toast('Produto não encontrado');
+  const s = read(LS.stores).find(x=>x.id===p.storeId) || {};
+  const html = `<div style="display:flex;gap:12px;flex-wrap:wrap">
+    <div style="flex:1;min-width:240px"><img src="${p.image||'https://via.placeholder.com/600x400?text=Sem+imagem'}" style="width:100%;border-radius:10px" alt="${escape(p.name)}" /></div>
+    <div style="flex:1;min-width:220px">
+      <h3>${escape(p.name)}</h3>
+      <div class="meta">${escape(p.description||'')}</div>
+      <div style="margin-top:8px"><strong>Loja:</strong> ${escape(s.name||'—')}</div>
+      <div style="margin-top:8px"><strong>Validade:</strong> ${p.validity || '—'}</div>
+      <div style="margin-top:10px"><strong class="price">R$ ${formatPrice(p.price)}</strong></div>
+      <div style="margin-top:12px"><button class="btn" onclick="openBuyFlow('${p.id}')">Ver oferta / Comprar</button> <button class="btn secondary" onclick="compareOffers('${p.name}')">Comparar</button></div>
+    </div>
+  </div>`;
+  showOverlay(html);
+}
+
+function compareOffers(name){
+  const products = read(LS.products).filter(p=> p.name.toLowerCase() === name.toLowerCase());
+  if(products.length <= 1) return toast('Não há outras ofertas para comparar');
+  const rows = products.map(p=>{
+    const s = read(LS.stores).find(x=>x.id===p.storeId);
+    return `<tr><td>${escape(p.name)}</td><td>${escape(s? s.name : '')}</td><td>R$ ${formatPrice(p.price)}</td></tr>`;
+  }).join('');
+  const html = `<h3>Comparar ofertas: ${escape(name)}</h3><table style="width:100%;border-collapse:collapse"><thead><tr><th>Produto</th><th>Loja</th><th>Preço</th></tr></thead><tbody>${rows}</tbody></table>`;
+  showOverlay(html);
+}
+
+function editProduct(id){
+  const p = read(LS.products).find(x=>x.id===id); if(!p) return toast('Não encontrado');
+  const stores = read(LS.stores);
+  const html = `<h3>Editar produto</h3><div class="grid2">
+    <div>
+      <label class="muted">Nome</label><input id="eName" value="${escapeAttr(p.name)}" />
+      <label class="muted">Descrição</label><input id="eDesc" value="${escapeAttr(p.description)}" />
+      <label class="muted">Preço</label><input id="ePrice" type="number" step="0.01" value="${Number(p.price)}" />
+      <label class="muted">Validade</label><input id="eValidity" type="date" value="${p.validity||''}" />
+      <label class="muted">Categoria</label><input id="eCategory" value="${escapeAttr(p.category)}" />
+      <label class="muted">Loja</label><select id="eStore">${stores.map(s=>`<option value="${s.id}" ${s.id===p.storeId?'selected':''}>${escape(s.name)}</option>`).join('')}</select>
+      <div style="margin-top:10px"><button class="btn" id="saveEdit">Salvar</button></div>
+    </div>
+    <div>
+      <label class="muted">Imagem</label><input id="eImage" type="file" accept="image/*" />
+      <div id="ePreview" style="margin-top:8px">${p.image?`<img src="${p.image}" style="width:100%;border-radius:8px">`:''}</div>
+    </div>
+  </div>`;
+  showOverlay(html);
+  byId('eImage').addEventListener('change', async (ev)=>{ const b = await fileToBase64(ev.target.files[0]); byId('ePreview').innerHTML = `<img src="${b}" style="width:100%;border-radius:8px">`; });
+  byId('saveEdit').addEventListener('click', ()=>{
+    const products = read(LS.products);
+    const idx = products.findIndex(x=>x.id===id);
+    products[idx].name = byId('eName').value.trim();
+    products[idx].description = byId('eDesc').value.trim();
+    products[idx].price = Number(byId('ePrice').value) || 0;
+    products[idx].validity = byId('eValidity').value || null;
+    products[idx].category = byId('eCategory').value.trim();
+    products[idx].storeId = byId('eStore').value;
+    const img = byId('ePreview').querySelector('img') ? byId('ePreview').querySelector('img').src : products[idx].image;
+    products[idx].image = img;
+    write(LS.products, products);
+    hideOverlay(); renderProducts(true); toast('Produto atualizado');
+  });
+}
+
+function deleteProduct(id){
+  if(!confirm('Deseja realmente excluir este produto?')) return;
+  const products = read(LS.products).filter(p=>p.id !== id);
+  write(LS.products, products); refreshStats(); renderProducts(true); toast('Produto removido');
+}
+
+/* --------------------------
+   Store & view helpers
+   -------------------------- */
+function viewStore(storeId){
+  const store = read(LS.stores).find(s=>s.id===storeId);
+  if(!store) return toast('Loja não encontrada');
+  const products = read(LS.products).filter(p=>p.storeId === storeId);
+  const html = `<h3>${escape(store.name)}</h3><div class="muted">${escape(store.address||'')}</div><div style="margin-top:12px">${products.map(p=>`<div style="padding:10px;border-radius:8px;background:#fff;margin-bottom:8px">
+    <div style="display:flex;justify-content:space-between;align-items:center"><div><strong>${escape(p.name)}</strong><div style="font-size:13px;color:var(--muted)">${escape(p.description||'')}</div></div><div><strong>R$ ${formatPrice(p.price)}</strong></div></div></div>`).join('')}</div>`;
+  showOverlay(html);
+}
+
+/* --------------------------
+   SMALL FLOWS
+   -------------------------- */
+function openBuyFlow(productId){
+  const p = read(LS.products).find(x=>x.id===productId);
+  if(!p) return toast('Produto inválido');
+  const html = `<h3>Oferta — ${escape(p.name)}</h3><p>Deseja contactar a loja para comprar?</p><div style="display:flex;gap:8px;margin-top:12px"><button class="btn" onclick="toast('Contato simulado enviado')">Contactar loja</button><button class="btn secondary" onclick="hideOverlay()">Fechar</button></div>`;
+  showOverlay(html);
+}
+
+/* --------------------------
+   Helpers: file -> base64
+   -------------------------- */
+function fileToBase64(file){ return new Promise((res,rej)=>{ const fr=new FileReader(); fr.onload=()=>res(fr.result); fr.onerror=rej; fr.readAsDataURL(file); }); }
+
+/* --------------------------
+   Utility escaping (basic)
+   -------------------------- */
+function escape(s){ if(!s) return ''; return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function escapeAttr(s){ return (s||'').replace(/"/g,'&quot;'); }
+
+/* --------------------------
+   Quick filters from chips
+   -------------------------- */
+function quickFilter(cat){
+  state.filters.category = cat;
+  refs.filterCategory.value = cat;
+  renderProducts(true);
+}
+
+/* --------------------------
+   Compare helper + small debounce
+   -------------------------- */
+function debounce(fn, wait=200){
+  let t;
+  return function(...a){ clearTimeout(t); t=setTimeout(()=>fn.apply(this,a), wait); };
+}
+
+/* --------------------------
+   Search debounce
+   -------------------------- */
+refs.globalSearch.addEventListener('keydown', (e)=>{ /* prevent form submit on enter default */ if(e.key==='Enter'){ e.preventDefault(); } });
+refs.globalSearch.addEventListener('keyup', debounce((e)=>{ state.query = e.target.value; renderProducts(true); showSearchPanel(e.target.value); }, 300));
+
+/* --------------------------
+   Session UI adapt
+   -------------------------- */
+function adaptHeaderForSession(){
+  const sess = getSession();
+  if(sess){
+    const merchant = read(LS.merchants).find(m=>m.id === sess.merchantId);
+    refs.userBtn.innerHTML = (merchant && merchant.name) ? merchant.name.split(' ')[0] : 'Painel';
+    refs.userBtn.title = 'Abrir painel';
+    refs.userBtn.removeEventListener('click', openAuthModal);
+    refs.userBtn.addEventListener('click', openDashboardModal);
+  } else {
+    refs.userBtn.innerHTML = '👤'; refs.userBtn.title = 'Login vendedor';
+    refs.userBtn.removeEventListener('click', openDashboardModal);
+    refs.userBtn.addEventListener('click', openAuthModal);
+  }
+}
+
+/* --------------------------
+   Utilities: search modal & file preview
+   -------------------------- */
+function filePreviewBase64(file){ return fileToBase64(file); }
+
+/* --------------------------
+   initial boot
+   -------------------------- */
+initUI();
+adaptHeaderForSession();
+
+/* expose a few functions to global for inline handlers */
+window.viewStore = viewStore;
+window.openProductModal = openProductModal;
+window.compareOffers = compareOffers;
+window.editProduct = editProduct;
+window.deleteProduct = deleteProduct;
+window.openDashboardModal = openDashboardModal;
+window.quickFilter = quickFilter;
+window.openAuthModal = openAuthModal;
+
+/* final small helpers to keep interface tight */
+function showSearchPanel(q){
+  // small unobtrusive: if q present, show small modal with top matches
+  if(!q){ /* hide overlay if it was search */ return; }
+  // nothing else - search already filters product grid in real-time
+}
+
+/* expose utilities to console for debugging if you want */
+window._cp = {
+  read, write, LS, state
+};
+</script>
+
+</body>
+</html>
